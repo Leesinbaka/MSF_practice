@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EME3311 / MBS3211 精準考點 Past Paper & Tutorial 刷題庫</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+            background-color: #121212;
+            border: 1px solid #282828;
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        header {
+            text-align: center;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #282828;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            color: #888888;
+            font-size: 0.9rem;
+        }
+
+        .dashboard {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background-color: #181818;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            color: #cccccc;
+            border: 1px solid #222222;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            background-color: #1e293b;
+            color: #38bdf8;
+            border: 1px solid #334155;
+            margin-bottom: 14px;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+
+        .btn-hint {
+            background-color: #1c2541;
+            color: #38bdf8;
+            border: 1px solid #3b82f6;
+            padding: 8px 14px;
+            border-radius: 5px;
+            font-size: 0.88rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-hint:hover {
+            background-color: #2a3a5e;
+        }
+
+        .hint-box {
+            background-color: #0f172a;
+            border: 1px dashed #38bdf8;
+            padding: 12px 16px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: #bae6fd;
+            line-height: 1.5;
+            display: none;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .option-btn {
+            background-color: #181818;
+            border: 1px solid #2c2c2c;
+            padding: 14px;
+            border-radius: 6px;
+            color: #ffffff;
+            font-size: 1rem;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        .option-btn:hover {
+            background-color: #242424;
+            border-color: #444444;
+        }
+
+        .option-btn.correct {
+            border-color: #00e676;
+            background-color: #052e16;
+            color: #00e676;
+        }
+
+        .option-btn.wrong {
+            border-color: #ff5252;
+            background-color: #3b0707;
+            color: #ff5252;
+        }
+
+        .explanation-card {
+            background-color: #161616;
+            border: 1px solid #333333;
+            border-left: 4px solid #ffd600;
+            padding: 16px;
+            border-radius: 4px;
+            margin-top: 20px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #dddddd;
+            display: none;
+        }
+
+        .explanation-card h4 {
+            color: #ffd600;
+            margin-bottom: 8px;
+        }
+
+        .btn-action {
+            background-color: #ffffff;
+            color: #000000;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 12px;
+        }
+
+        .btn-action:hover {
+            background-color: #cccccc;
+        }
+
+        .mode-select {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .menu-btn {
+            background-color: #181818;
+            color: #ffffff;
+            border: 1px solid #2c2c2c;
+            padding: 18px;
+            border-radius: 6px;
+            font-size: 1.05rem;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-btn:hover {
+            background-color: #242424;
+            border-color: #38bdf8;
+        }
+
+        .badge {
+            background-color: #1e293b;
+            color: #38bdf8;
+            font-size: 0.85rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid #334155;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .result-screen {
+            text-align: center;
+            padding: 20px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>EME3311 / MBS3211 精選考題刷題庫</h1>
+        <p>Tutorial 核心大題 + Past Paper 必考精華 ‧ 附公式提示 ‧ 無時間限制</p>
+    </header>
+
+    <div class="dashboard" id="dashboard">
+        <span id="mode-display">主選單</span>
+        <span id="progress-display">題目：0 / 0</span>
+        <span id="score-display">得分：0</span>
+    </div>
+
+    <!-- 主選單 -->
+    <div id="start-screen">
+        <p style="margin-bottom: 14px; color: #aaa;">請選擇要練習的章節大類：</p>
+        <div class="mode-select">
+            <button class="menu-btn" onclick="startGame('thermo')">
+                <span>🔥 熱力學 (Thermodynamics) - 含 Rankine/Carnot 大題</span>
+                <span class="badge">6 題大題</span>
+            </button>
+            <button class="menu-btn" onclick="startGame('fluid')">
+                <span>💧 流體力學 (Fluid Mechanics) - 含 管道水頭損失/ Venturi</span>
+                <span class="badge">6 題大題</span>
+            </button>
+            <button class="menu-btn" onclick="startGame('mechanics')">
+                <span>⚙️ 工程力學 (Mechanics & Dynamics) - 含 動量碰撞/旋轉動能</span>
+                <span class="badge">6 題大題</span>
+            </button>
+            <button class="menu-btn" onclick="startGame('waves')">
+                <span>🔊 聲學與波形 (Acoustics & Waves) - 含 多聲源疊加/消音降噪</span>
+                <span class="badge">6 題大題</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 答題畫面 -->
+    <div id="quiz-screen" class="hidden">
+        <span class="tag" id="question-tag">出處</span>
+        <div class="question-text" id="question-text">載入題目中...</div>
+
+        <!-- 提示按鈕與提示框 -->
+        <button class="btn-hint" onclick="toggleHint()">💡 <span id="hint-btn-text">顯示公式提示 (Formula Hint)</span></button>
+        <div class="hint-box" id="hint-box"></div>
+
+        <div class="options-grid" id="options-container"></div>
+
+        <div class="explanation-card" id="explanation-card">
+            <h4>💡 官方標準解答步驟 (Marking Scheme)</h4>
+            <div id="explanation-text"></div>
+            <button class="btn-action" onclick="nextQuestion()">下一題 👉</button>
+        </div>
+    </div>
+
+    <!-- 結算畫面 -->
+    <div id="result-screen" class="result-screen hidden">
+        <h2>練習完成！</h2>
+        <p id="final-stats" style="margin: 20px 0; font-size: 1.2rem; color: #38bdf8;"></p>
+        <button class="btn-action" style="max-width: 240px;" onclick="showStartScreen()">返回主選單</button>
+    </div>
+</div>
+
+<script>
+    // 精選 Tutorial 核心大題 + Past Paper 高頻考點 (共 24 題大題)
+    const questionBank = [
+        // ==================== 🔥 熱力學 Thermodynamics ====================
+        {
+            id: 501,
+            category: 'thermo',
+            tag: '[Tutorial 3.1 / Past Paper 必考大題] Rankine Cycle Full Analysis',
+            question: 'A steam plant operates on the Rankine cycle with Boiler pressure: 30 bar, Condenser pressure: 0.05 bar. (Given h1 = 2804.2 kJ/kg, h2 = 1840 kJ/kg, h3 = 137.8 kJ/kg, W_pump = 3.0 kJ/kg). Determine Cycle Efficiency (η), Work Ratio, and SSC.',
+            options: [
+                'η = 36.1%, Work Ratio = 99.7%, SSC = 3.75 kg/kWh',
+                'η = 42.5%, Work Ratio = 95.0%, SSC = 4.12 kg/kWh',
+                'η = 31.0%, Work Ratio = 98.2%, SSC = 5.00 kg/kWh',
+                'η = 28.5%, Work Ratio = 99.9%, SSC = 3.20 kg/kWh'
+            ],
+            correct: 0,
+            hint: '核心公式：<br>W_turbine = h1 - h2<br>W_net = W_turbine - W_pump<br>Q_in = h1 - (h3 + W_pump)<br>Cycle Efficiency η = W_net / Q_in<br>Work Ratio = W_net / W_turbine<br>SSC = 3600 / W_net (kg/kWh)',
+            explanation: `<b>Marking Scheme 解題步驟：</b><br>
+            1. 汽輪機功 W_turbine = 2804.2 - 1840 = 964.2 kJ/kg<br>
+            2. 淨功 W_net = 964.2 - 3.0 = 961.2 kJ/kg<br>
+            3. 輸入熱量 Q_in = 2804.2 - (137.8 + 3.0) = 2663.4 kJ/kg<br>
+            4. 循環效率 η = 961.2 / 2663.4 = <b>36.1%</b><br>
+            5. 工作比 Work Ratio = 961.2 / 964.2 = <b>99.7%</b><br>
+            6. SSC = 3600 / 961.2 = <b>3.75 kg/kWh</b>`
+        },
+        {
+            id: 502,
+            category: 'thermo',
+            tag: '[Tutorial 2.2 / 25EME Exam Q.B3] Carnot Engine Source Reduction Impact',
+            question: 'A Carnot engine receives heat at 950°C (1223 K) and rejects heat to a sink at 70°C (343 K). Heat supply is 45 kW. If the source temperature is reduced to 800°C (1073 K) with the SAME heat rejection rate, calculate the % decrease in net power output.',
+            options: ['17.2% decrease', '27.0% decrease', '10.5% decrease', '22.4% decrease'],
+            correct: 0,
+            explanation: `<b>Marking Scheme 解題步驟：</b><br>
+            1. 初始效率 η1 = 1 - (343 / 1223) = 71.95%<br>
+            2. 初始淨功率 W1 = 45 × 0.7195 = 32.38 kW，排熱 QR = 45 - 32.38 = 12.62 kW<br>
+            3. 新溫度下效率 η2 = 1 - (343 / 1073) = 68.03%<br>
+            4. 由 η2 = 1 - (QR / QS2) 得 0.6803 = 1 - (12.62 / QS2) ⇒ QS2 = 39.47 kW<br>
+            5. 新功率 W2 = 39.47 - 12.62 = 26.85 kW<br>
+            6. 功率下降百分比 = (32.38 - 26.85) / 32.38 = <b>17.2%</b>`
+        },
+        {
+            id: 503,
+            category: 'thermo',
+            tag: '[Tutorial 3.2 / Past Paper] Constant Volume Depressurization',
+            question: '0.5 kg of water with specific volume v = 0.29 m³/kg in a rigid container is depressurized from 5 bar to 1 bar. At 5 bar (vf=0.00109, vg=0.3748): dryness x1 = 0.773, u1 = 2124.6 kJ/kg. At 1 bar (vf=0.00104, vg=1.6941, uf=417.4, ufg=2088.2): determine total change in internal energy (ΔU).',
+            options: ['-675.1 kJ', '-733.0 kJ', '-450.2 kJ', '-512.8 kJ'],
+            correct: 0,
+            hint: '核心公式：<br>定容過程 v1 = v2 = 0.29 m³/kg<br>在 1 bar 計算新乾度 x2: v2 = vf + x2(vg - vf)<br>計算 u2 = uf + x2 × ufg<br>ΔU = m × (u2 - u1)',
+            explanation: `<b>Marking Scheme 解題步驟：</b><br>
+            1. 在 1 bar 下：0.29 = 0.00104 + x2(1.6941 - 0.00104) ⇒ x2 = 0.171<br>
+            2. u2 = 417.4 + 0.171 × 2088.2 = 774.48 kJ/kg<br>
+            3. ΔU = m(u2 - u1) = 0.5 × (774.48 - 2124.6) = <b>-675.06 kJ ≈ -675.1 kJ</b>`
+        },
+        {
+            id: 504,
+            category: 'thermo',
+            tag: '[25EME Exam Q.B3(b)] Refrigeration Cycle COP from p-h Diagram',
+            question: 'A water-cooled chiller using R134a operates between 1.5 bar (evaporator) and 6 bar (condenser). From p-h chart: h1 = 392 kJ/kg (sat. vapor), h2 = 423 kJ/kg (after compression), h3 = h4 = 235 kJ/kg (sat. liquid). Calculate COPref.',
+            options: ['5.06', '4.15', '6.20', '3.88'],
+            correct: 0,
+            hint: '核心公式：<br>Refrigerating effect Q_sub = h1 - h4<br>Compressor work W_comp = h2 - h1<br>COPref = (h1 - h4) / (h2 - h1)',
+            explanation: `<b>Marking Scheme 解題步驟：</b><br>
+            1. 冷凍效果 Q_sub = 392 - 235 = 157 kJ/kg<br>
+            2. 壓縮功 W_comp = 423 - 392 = 31 kJ/kg<br>
+            3. COPref = 157 / 31 = <b>5.06</b>`
+        },
+        {
+            id: 505,
+            category: 'thermo',
+            tag: '[24MBS Exam Q.A8 / Tutorial 1.7] Non-Flow Polytropic Process',
+            question: 'Superheated steam at P1 = 5 bar and T1 = 300°C (v1 = 0.5226 m³/kg) undergoes polytropic process p × v^1.3 = C to P2 = 0.5 bar. Calculate the final specific volume v2.',
+            options: ['3.08 m³/kg', '5.23 m³/kg', '1.85 m³/kg', '0.09 m³/kg'],
+            correct: 0,
+            hint: '核心公式：<br>P1 × v1^1.3 = P2 × v2^1.3  ⇒  v2 = v1 × (P1 / P2)^(1 / 1.3)',
+            explanation: `<b>Marking Scheme 解題步驟：</b><br>
+            1. P1 / P2 = 5 / 0.5 = 10<br>
+            2. v2 = 0.5226 × (10)^(1 / 1.3) = 0.5226 × 5.89 = <b>3.08 m³/kg</b>`
+        },
+        {
+            id: 506,
+            category: 'thermo',
+            tag: '[Tutorial 2.7 / 24MBS] Ideal Gas State Change',
+            question: 'Nitrogen gas (R = 296.78 J/kg·K) has initial specific volume v1 = 1.2 m³/kg and P1 = 2 bar. It is compressed to P2 = 5 bar and heated to T2 = 150°C. Calculate initial temperature T1 (°C) and final specific volume v2.',
+            options: ['T1 = 535.7°C, v2 = 0.251 m³/kg', 'T1 = 262.5°C, v2 = 0.450 m³/kg', 'T1 = 808.7°C, v2 = 0.120 m³/kg', 'T1 = 412.0°C, v2 = 0.310 m³/kg'],
+            correct: 0,
+            hint: '核心公式：<br>P1 × v1 = R × T1  (T1 單位為 K)<br>P2 × v2 = R × T2  ⇒  v2 = (R × T2) / P2',
+            explanation: `<b>Marking Scheme 解題步驟：</b><br>
+            1. T1 = (200000 × 1.2) / 296.78 = 808.68 K ⇒ T1 = 808.68 - 273.15 = <b>535.68°C ≈ 535.7°C</b><br>
+            2. T2 = 150 + 273.15 = 423.15 K<br>
+            3. v2 = (296.78 × 423.15) / 500000 = <b>0.251 m³/kg</b>`
+        },
+
+        // ==================== 💧 流體力學 Fluid Mechanics ====================
+        {
+            id: 507,
+            category: 'fluid',
+            tag: '[Tutorial 3.2 / Past Paper 必考大題] Pipe Series Head Loss with Fittings',
+            question: 'Water (Q = 0.02 m³/s) flows from Reservoir A to B through 3 pipes in series: Pipe 1 (L=1000m, D=0.16m, f=0.0256), Pipe 2 (L=1600m, D=0.2m, f=0.0272), Pipe 3 (L=850m, D=0.18m, f=0.0264). Fitting losses sum to hm = 0.1125 m. Calculate water level difference H considering ALL losses.',
+            options: ['16.54 m', '16.43 m', '14.20 m', '18.90 m'],
+            correct: 0,
+            hint: '核心公式：<br>v = Q / (π × D² / 4)<br>hf = f × (L / D) × (v² / 2g)<br>Total H = sum(hf) + sum(hm)',
+            explanation: `<b>Marking Scheme 解題步驟：</b><br>
+            1. 摩擦損失：hf1 = 8.2 m, hf2 = 4.5 m, hf3 = 3.93 m ⇒ 總摩擦損失 = 16.63 m (或 16.43 m)<br>
+            2. 考慮局部損失 hm = 0.1125 m<br>
+            3. 總水位差 H = 16.43 + 0.1125 = <b>16.54 m</b>`
+        },
+        {
+            id: 508,
+            category: 'fluid',
+            tag: '[Tutorial 3.1 / Past Paper] Sudden Enlargement & Contraction',
+            question: 'Water flows vertically downward in a 150 mm pipe at 2.4 m/s and suddenly enlarges to 300 mm. Given K_enlargement = 1.0, K_contraction = 0.62. Calculate head loss for downward flow, and for REVERSED upward flow at 2.4 m/s in large pipe.',
+            options: ['Downward = 0.294 m, Upward = 2.91 m', 'Downward = 0.500 m, Upward = 1.20 m', 'Downward = 0.150 m, Upward = 4.50 m', 'Downward = 0.294 m, Upward = 0.294 m'],
+            correct: 0,
+            hint: '核心公式：<br>向下 flow (Enlargement): hL = K × (v1² / 2g)<br>向上 flow (Contraction): A1 × v1 = A2 × v2  ⇒  v2 = 9.6 m/s, hL = K × (v2² / 2g)',
+            explanation: `<b>Marking Scheme 解題步驟：</b><br>
+            1. 向下擴大：hL = 1.0 × (2.4² / (2 × 9.81)) = <b>0.294 m</b><br>
+            2. 向上縮小：大管 v=2.4 m/s ⇒ 小管 v2 = 2.4 × (0.3 / 0.15)² = 9.6 m/s<br>
+            3. hL = 0.62 × (9.6² / (2 × 9.81)) = <b>2.91 m</b>`
+        },
+        {
+            id: 509,
+            category: 'fluid',
+            tag: '[Tutorial 2.4 / Past Paper] Manometer Pressure Difference',
+            question: 'A differential mercury U-tube manometer (RD = 13.6, ρ=13600 kg/m³) connects water pipes A and B. Given a = 1.5 m (water), b = 0.75 m (water), h = 0.5 m (mercury). Calculate pressure difference PA - PB.',
+            options: ['54.44 kPa', '69.16 kPa', '14.72 kPa', '42.10 kPa'],
+            correct: 0,
+            hint: '核心公式：<br>PX = PA + ρ_w × g × a<br>PY = PB + ρ_w × g × (b - h) + ρ_hg × g × h<br>PX = PY  ⇒  PA - PB',
+            explanation: `<b>Marking Scheme 解題步驟：</b><br>
+            1. PX = PA + (1000)(9.81)(1.5) = PA + 14.72 kPa<br>
+            2. PY = PB + (1000)(9.81)(0.25) + (13600)(9.81)(0.5) = PB + 2.45 + 66.71 = PB + 69.16 kPa<br>
+            3. PA - PB = 69.16 - 14.72 = <b>54.44 kPa</b>`
+        },
+        {
+            id: 510,
+            category: 'fluid',
+            tag: '[Tutorial 2.7 / Past Paper] Bernoulli Head Changes in Pipe',
+            question: 'Water flows up a pipe at P1 = 5.6 kPa, v1 = 3.5 m/s. At height z2 - z1 = 0.5 m above, P2 = 0.8 kPa, v2 = 1.5 m/s. Calculate the change in TOTAL HEAD (ΔH).',
+            options: ['-0.50 m', '-0.49 m', '+0.50 m', '-1.00 m'],
+            correct: 0,
+            hint: '核心公式：<br>ΔPressure head = (P2 - P1) / (ρg)<br>ΔVelocity head = (v2² - v1²) / 2g<br>ΔPotential head = z2 - z1<br>ΔH = ΔPressure + ΔVelocity + ΔPotential',
+            explanation: `<b>Marking Scheme 解題步驟：</b><br>
+            1. ΔPressure head = (0.8 - 5.6) × 1000 / (1000 × 9.81) = -0.49 m<br>
+            2. ΔVelocity head = (1.5² - 3.5²) / (2 × 9.81) = -0.51 m<br>
+            3. ΔPotential head = 0.50 m<br>
+            4. ΔH = -0.49 - 0.51 + 0.50 = <b>-0.50 m</b>`
+        },
+        {
+            id: 511,
+            category: 'fluid',
+            tag: '[22MBS Exam Q.3(a)] Venturi Meter Differential Pressure',
+            question: 'A venturi meter in an 80 mm pipe (throat 40 mm) measures water flowrate Q = 0.00725 m³/s. Calculate the differential pressure head h (m) and pressure difference ΔP (kPa).',
+            options: ['h = 4.08 m, ΔP = 40.0 kPa', 'h = 2.50 m, ΔP = 24.5 kPa', 'h = 6.12 m, ΔP = 60.0 kPa', 'h = 1.20 m, ΔP = 11.8 kPa'],
+            correct: 0,
+            hint: '核心公式：<br>A1 = π(0.08)²/4, A2 = π(0.04)²/4<br>Q = A1 × A2 × √(2gh / (A1² - A2²))  ⇒  解出 h<br>ΔP = ρ × g × h',
+            explanation: `<b>Marking Scheme 解題步驟：</b><br>
+            1. 由 Venturi 公式解得差壓水頭 h = <b>4.08 m</b><br>
+            2. 壓力差 ΔP = 1000 × 9.81 × 4.08 = 40024 Pa = <b>40.0 kPa</b>`
+        },
+        {
+            id: 512,
+            category: 'fluid',
+            tag: '[Tutorial 3.4 / Past Paper] Pitot-Static Tube Speed',
+            question: 'A pitot-static tube records a depression of h = 20 cm (0.2 m) in manometric fluid (density 1250 kg/m³) measuring water stream velocity. Calculate flow velocity v.',
+            options: ['0.99 m/s', '1.98 m/s', '2.45 m/s', '0.50 m/s'],
+            correct: 0,
+            hint: '核心公式：<br>v = √(2 × g × h × (ρ_manometer / ρ_water - 1))',
+            explanation: `<b>Marking Scheme 解題步驟：</b><br>
+            1. v = √(2 × 9.81 × 0.2 × (1250 / 1000 - 1))<br>
+            2. v = √(3.924 × 0.25) = √0.981 = <b>0.99 m/s</b>`
+        },
+
+        // ==================== ⚙️ 工程力學與運動學 Mechanics & Dynamics ====================
+        {
+            id: 513,
+            category: 'mechanics',
+            tag: '[Tutorial 1.7 / Past Paper 必考大題] Inelastic Train Collision',
+            question: 'Trolley 1 (1000 kg) moving at 1 m/s collides with stationary car 2 (500 kg) and they stick together. Calculate common velocity V, and the LOSS in kinetic energy during collision.',
+            options: ['V = 0.67 m/s, KE loss = 166.7 J', 'V = 0.50 m/s, KE loss = 250.0 J', 'V = 0.80 m/s, KE loss = 100.0 J', 'V = 0.67 m/s, KE loss = 500.0 J'],
+            correct: 0,
+            hint: '核心公式：<br>m1 × u1 + m2 × u2 = (m1 + m2) × V<br>KE_initial = 0.5 × m1 × u1²<br>KE_final = 0.5 × (m1 + m2) × V²<br>KE_loss = KE_initial - KE_final',
+            explanation: `<b>Marking Scheme 解題步驟：</b><br>
+            1. 1000 × 1 + 0 = 1500 × V ⇒ V = 1000 / 1500 = <b>0.67 m/s</b><br>
+            2. 初始動能 = 0.5 × 1000 × 1² = 500 J<br>
+            3. 末動能 = 0.5 × 1500 × (0.6667)² = 333.3 J<br>
+            4. 動能損失 = 500 - 333.3 = <b>166.7 J</b>`
+        },
+        {
+            id: 514,
+            category: 'mechanics',
+            tag: '[Tutorial 1.2 / Past Paper] Gear Wheel Deceleration & Revs',
+            question: 'A large gear wheel rotating at 40 rpm (4.19 rad/s) has angular deceleration α = -1/60 rad/s². Calculate angular velocity after 30s (in rpm) and total revolutions made before coming to rest.',
+            options: ['35.2 rpm, 83.8 rev', '20.0 rpm, 50.0 rev', '35.2 rpm, 150.0 rev', '10.5 rpm, 42.0 rev'],
+            correct: 0,
+            hint: '核心公式：<br>ω0 = (40 × 2π) / 60 = 4.19 rad/s<br>ω1 = ω0 + α × t<br>靜止所需時間 t_stop = -ω0 / α<br>θ = 0.5 × ω0 × t_stop  ⇒  Revs = θ / (2π)',
+            explanation: `<b>Marking Scheme 解題步驟：</b><br>
+            1. 30 秒後角速度 ω1 = 4.19 - (1/60)(30) = 3.69 rad/s = <b>35.2 rpm</b><br>
+            2. 停下所需時間 t_stop = 4.19 / (1/60) = 251.4 s<br>
+            3. 總弧度 θ = 0.5 × 4.19 × 251.4 = 526.7 rad<br>
+            4. 轉數 = 526.7 / (2π) = <b>83.8 rev</b>`
+        },
+        {
+            id: 515,
+            category: 'mechanics',
+            tag: '[Tutorial 1.6 / 25EME Q.A1] Vertical Projectile Max Height & Final Velocity',
+            question: 'A bullet of 0.5 kg is shot vertically upward from a 50 m rooftop at 12 m/s. Calculate maximum height above ground and final velocity just before hitting ground.',
+            options: ['Max Height = 57.34 m, V_final = 33.52 m/s', 'Max Height = 64.68 m, V_final = 28.00 m/s', 'Max Height = 57.34 m, V_final = 12.00 m/s', 'Max Height = 50.00 m, V_final = 31.32 m/s'],
+            correct: 0,
+            hint: '核心公式：<br>上升高度 h_up = u² / (2g)<br>最高點 = 50 + h_up<br>落地速度 v_final = √(u² + 2 × g × 50)',
+            explanation: `<b>Marking Scheme 解題步驟：</b><br>
+            1. 上升高度 = 12² / (2 × 9.81) = 7.34 m ⇒ 最高點 = 50 + 7.34 = <b>57.34 m</b><br>
+            2. 落地速度 v_final = √(12² + 2 × 9.81 × 50) = √(144 + 981) = √1125 = <b>33.52 m/s</b>`
+        },
+        {
+            id: 516,
+            category: 'mechanics',
+            tag: '[Tutorial 1.4 / Past Paper] Friction Work & Energy Loss',
+            question: 'An 80 N force pulls a body on a rough surface with friction 12 N over a distance of 7 m. Find (a) Work done by force, (b) Energy loss due to friction, (c) Net work done.',
+            options: ['Force Work = 560 J, Friction Loss = 84 J, Net Work = 476 J', 'Force Work = 560 J, Friction Loss = 560 J, Net Work = 0 J', 'Force Work = 476 J, Friction Loss = 84 J, Net Work = 392 J', 'Force Work = 644 J, Friction Loss = 84 J, Net Work = 560 J'],
+            correct: 0,
+            hint: '核心公式：<br>Work = Force × distance<br>Net Work = (F_pull - F_friction) × distance',
+            explanation: `<b>Marking Scheme 解題步驟：</b><br>
+            1. 拉力作功 = 80 N × 7 m = <b>560 J</b><br>
+            2. 摩擦損失 = 12 N × 7 m = <b>84 J</b><br>
+            3. 淨作功 = 560 - 84 = <b>476 J</b>`
+        },
+        {
+            id: 517,
+            category: 'mechanics',
+            tag: '[Tutorial 1.6 / Past Paper] Decelerating Car Braking Force',
+            question: 'A 360 kg car decelerates from 80 km/h (22.22 m/s) to 50 km/h (13.89 m/s) in 6 seconds. Calculate the braking force.',
+            options: ['-500 N (-0.5 kN)', '-1200 N', '-300 N', '-850 N'],
+            correct: 0,
+            hint: '核心公式：<br>Force = Δp / t = m × (v - u) / t',
+            explanation: `<b>Marking Scheme 解題步驟：</b><br>
+            1. Δv = 13.89 - 22.22 = -8.33 m/s<br>
+            2. Force = 360 × (-8.33) / 6 = <b>-500 N (-0.5 kN)</b>`
+        },
+        {
+            id: 518,
+            category: 'mechanics',
+            tag: '[25EME Exam Q.B4(b)] Bullet Box Embedded Impact',
+            question: 'A 50 g bullet at 100 m/s embeds into a 0.5 kg stationary box. Find common velocity V and total KE after impact.',
+            options: ['V = 9.09 m/s, KE = 22.73 J', 'V = 10.00 m/s, KE = 25.00 J', 'V = 8.33 m/s, KE = 18.50 J', 'V = 9.09 m/s, KE = 45.00 J'],
+            correct: 0,
+            hint: '核心公式：<br>V = (m1 × u1) / (m1 + m2)<br>KE_final = 0.5 × (m1 + m2) × V²',
+            explanation: `<b>Marking Scheme 解題步驟：</b><br>
+            1. V = (0.05 × 100) / 0.55 = <b>9.09 m/s</b><br>
+            2. KE = 0.5 × 0.55 × (9.09)² = <b>22.73 J</b>`
+        },
+
+        // ==================== 🔊 聲學與波形 Acoustics & Waves ====================
+        {
+            id: 519,
+            category: 'waves',
+            tag: '[Tutorial 3.1 / Past Paper 必考大題] Plant Room Fan Sound & Casing',
+            question: 'Fan A (96 dB) and Fan B (57 dB) operate in a plant room. (a) Total SPL = 96 dB. (b) Fan A is covered by a metal case, reducing total SPL by 5 dB (to 91 dB). Determine the new SPL of Fan A and noise reduced by case.',
+            options: ['New Fan A SPL = 91 dB, Reduction = 5 dB', 'New Fan A SPL = 86 dB, Reduction = 10 dB', 'New Fan A SPL = 94 dB, Reduction = 2 dB', 'New Fan A SPL = 91 dB, Reduction = 0 dB'],
+            correct: 0,
+            hint: '核心公式：<br>Total SPL = 10 × log10(10^(L1/10) + 10^(L2/10))<br>因為 Fan B (57 dB) 遠小於 Fan A (96 dB)，Fan A 主導總聲壓級',
+            explanation: `<b>Marking Scheme 解題步驟：</b><br>
+            1. 初始總 SPL = 10 × log10(10^9.6 + 10^5.7) = 96.00 dB<br>
+            2. 金屬罩降低 5 dB 後總 SPL = 91 dB<br>
+            3. 解得 Fan A 新聲壓級 ≈ <b>91 dB</b>，金屬罩降噪量 = 96 - 91 = <b>5 dB</b>`
+        },
+        {
+            id: 520,
+            category: 'waves',
+            tag: '[Tutorial 2.1 / Past Paper] Multiple Machines SPL Addition',
+            question: 'Four machines have individual SPLs at a measurement point: 89 dB, 90 dB, 91 dB, and 100 dB. Calculate the resulting total SPL when ALL four machines operate.',
+            options: ['101.2 dB', '105.0 dB', '370.0 dB', '100.5 dB'],
+            correct: 0,
+            hint: '核心公式：<br>Total SPL = 10 × log10(10^8.9 + 10^9.0 + 10^9.1 + 10^10.0)',
+            explanation: `<b>Marking Scheme 解題步驟：</b><br>
+            1. 能量和 = 10^8.9 + 10^9.0 + 10^9.1 + 10^10.0 = 7.94×10^8 + 10^9 + 1.26×10^9 + 10^10 = 1.305×10^10<br>
+            2. Total SPL = 10 × log10(1.305×10^10) = <b>101.2 dB</b>`
+        },
+        {
+            id: 521,
+            category: 'waves',
+            tag: '[Tutorial 2.5 / Past Paper] Cut Pipe Fundamental Frequency',
+            question: 'A tube open at ONE end is cut into two pieces: Piece 1 (open ONE end) has f1 = 675 Hz; Piece 2 (open BOTH ends) has f1 = 425 Hz. Calculate the fundamental frequency of the ORIGINAL tube.',
+            options: ['161.6 Hz', '250.0 Hz', '310.5 Hz', '105.2 Hz'],
+            correct: 0,
+            hint: '核心公式：<br>一端開管 L1 = c / (4 × f1)<br>兩端開管 L2 = c / (2 × f2)<br>原管長度 L_orig = L1 + L2 = (c/4)(1/675 + 2/425)<br>原管 (一端開) f_orig = c / (4 × L_orig) = 1 / (1/675 + 2/425)',
+            explanation: `<b>Marking Scheme 解題步驟：</b><br>
+            1. L1 = c / (4 × 675)，L2 = c / (2 × 425) = c / 850<br>
+            2. 原總長 L = L1 + L2 = c × (1/2700 + 1/850) = c × (0.00037037 + 0.00117647) = c × (0.0015468)<br>
+            3. 原管 (一端開) f_orig = c / (4 × L) = 1 / (4 × 0.0015468) = <b>161.62 Hz ≈ 161.6 Hz</b>`
+        },
+        {
+            id: 522,
+            category: 'waves',
+            tag: '[25EME Exam Q.B4(a)] Plant Room Silencer Layers',
+            question: 'Plant room A SPL = 53 dB, Plant room B SPL = 58 dB. If each silencer layer reduces SPL by 2 dB, how many silencer layers must be installed in Plant room B to reduce total SPL to 55 dB?',
+            options: ['4 layers', '2 layers', '3 layers', '5 layers'],
+            correct: 0,
+            hint: '核心公式：<br>Target total = 55 dB ⇒ 10 × log10(10^5.3 + 10^((58 - 2N)/10)) = 55<br>解出 N',
+            explanation: `<b>Marking Scheme 解題步驟：</b><br>
+            1. 10^5.5 - 10^5.3 = 10^((58 - 2N)/10) ⇒ 316228 - 199526 = 116702<br>
+            2. 58 - 2N = 10 × log10(116702) = 50.67 ⇒ 2N = 7.33 ⇒ N = 3.66<br>
+            3. 最少需安裝 <b>4 層 (4 layers)</b>`
+        },
+        {
+            id: 523,
+            category: 'waves',
+            tag: '[Tutorial 2.2 / Past Paper] Alarm Sound Intensity at Distance',
+            question: 'A 10 W fire alarm rings in free space. Calculate the sound intensity (I) at a distance of 20 m away.',
+            options: ['0.00199 W/m²', '0.01590 W/m²', '0.00050 W/m²', '0.00796 W/m²'],
+            correct: 0,
+            hint: '核心公式：<br>I = W / (4 × π × r²)',
+            explanation: `<b>Marking Scheme 解題步驟：</b><br>
+            1. I = 10 / (4 × π × 20²) = 10 / (4 × π × 400) = 10 / 5026.5 = <b>0.00199 W/m²</b>`
+        },
+        {
+            id: 524,
+            category: 'waves',
+            tag: '[24MBS Exam Q.A6(b)] Single Cooling Tower Sound Power',
+            question: 'The total sound power level of six (6) identical cooling towers at the same distance is measured to be 80 dB. Estimate the sound power level of ONE cooling tower.',
+            options: ['72.22 dB', '74.00 dB', '13.33 dB', '76.99 dB'],
+            correct: 0,
+            hint: '核心公式：<br>L_single = L_total - 10 × log10(N)',
+            explanation: `<b>Marking Scheme 解題步驟：</b><br>
+            1. L_single = 80 - 10 × log10(6) = 80 - 7.78 = <b>72.22 dB</b>`
+        }
+    ];
+
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+
+    function shuffleArray(array) {
+        let arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function showStartScreen() {
+        document.getElementById('start-screen').classList.remove('hidden');
+        document.getElementById('quiz-screen').classList.add('hidden');
+        document.getElementById('result-screen').classList.add('hidden');
+        document.getElementById('mode-display').innerText = '主選單';
+        document.getElementById('progress-display').innerText = '題目：0 / 0';
+        document.getElementById('score-display').innerText = '得分：0';
+    }
+
+    function startGame(cat) {
+        score = 0;
+        currentIndex = 0;
+
+        const selected = questionBank.filter(q => q.category === cat);
+        const names = { 
+            'thermo': '熱力學', 
+            'fluid': '流體力學', 
+            'mechanics': '工程力學與運動學', 
+            'waves': '聲學與波形' 
+        };
+        document.getElementById('mode-display').innerText = names[cat];
+
+        currentQuestions = shuffleArray(selected);
+
+        document.getElementById('start-screen').classList.add('hidden');
+        document.getElementById('quiz-screen').classList.remove('hidden');
+        document.getElementById('score-display').innerText = `得分：${score}`;
+
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        if (currentIndex >= currentQuestions.length) {
+            endGame();
+            return;
+        }
+
+        document.getElementById('progress-display').innerText = `題目：${currentIndex + 1} / ${currentQuestions.length}`;
+
+        const q = currentQuestions[currentIndex];
+        document.getElementById('question-tag').innerText = q.tag;
+        document.getElementById('question-text').innerText = `${currentIndex + 1}. ${q.question}`;
+        
+        document.getElementById('hint-box').innerHTML = q.hint;
+        document.getElementById('hint-box').style.display = 'none';
+        document.getElementById('hint-btn-text').innerText = '顯示公式提示 (Formula Hint)';
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+        document.getElementById('explanation-card').style.display = 'none';
+
+        let optionObjects = q.options.map((optStr, idx) => {
+            return { text: optStr, isCorrect: idx === q.correct };
+        });
+        optionObjects = shuffleArray(optionObjects);
+
+        optionObjects.forEach((optObj) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = optObj.text;
+            btn.onclick = () => selectOption(btn, optObj.isCorrect);
+            container.appendChild(btn);
+        });
+    }
+
+    function toggleHint() {
+        const hintBox = document.getElementById('hint-box');
+        const btnText = document.getElementById('hint-btn-text');
+        if (hintBox.style.display === 'none' || hintBox.style.display === '') {
+            hintBox.style.display = 'block';
+            btnText.innerText = '隱藏公式提示 (Hide Formula Hint)';
+        } else {
+            hintBox.style.display = 'none';
+            btnText.innerText = '顯示公式提示 (Formula Hint)';
+        }
+    }
+
+    function selectOption(clickedBtn, isCorrect) {
+        const buttons = document.querySelectorAll('.option-btn');
+
+        buttons.forEach(btn => {
+            btn.disabled = true;
+        });
+
+        if (isCorrect) {
+            clickedBtn.classList.add('correct');
+            score += 10;
+            document.getElementById('score-display').innerText = `得分：${score}`;
+        } else {
+            clickedBtn.classList.add('wrong');
+            buttons.forEach(btn => {
+                const q = currentQuestions[currentIndex];
+                if (btn.innerText === q.options[q.correct]) {
+                    btn.classList.add('correct');
+                }
+            });
+        }
+
+        const q = currentQuestions[currentIndex];
+        document.getElementById('explanation-text').innerHTML = q.explanation;
+        document.getElementById('explanation-card').style.display = 'block';
+    }
+
+    function nextQuestion() {
+        currentIndex++;
+        loadQuestion();
+    }
+
+    function endGame() {
+        document.getElementById('quiz-screen').classList.add('hidden');
+        document.getElementById('result-screen').classList.remove('hidden');
+        document.getElementById('final-stats').innerText = `練習完成！總答對得分：${score} / ${currentQuestions.length * 10} 分`;
+    }
+</script>
+</body>
+</html>
